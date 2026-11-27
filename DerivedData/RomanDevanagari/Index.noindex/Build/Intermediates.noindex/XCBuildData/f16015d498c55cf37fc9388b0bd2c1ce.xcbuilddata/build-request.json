@@ -1,0 +1,48 @@
+{
+  "buildCommand" : {
+    "command" : "prepareForIndexing",
+    "enableIndexBuildArena" : true,
+    "targets" : null
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "12c65e2175e93ef5397c94dba430325e341184bd36c33c60bd08e297950cef23"
+    }
+  ],
+  "containerPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/RomanDevanagari.xcodeproj",
+  "continueBuildingAfterErrors" : true,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "indexbuild",
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData/RomanDevanagari/Index.noindex/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData/RomanDevanagari/Index.noindex/Build/Products",
+      "derivedDataPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData",
+      "indexDataStoreFolderPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData/RomanDevanagari/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData/RomanDevanagari/Index.noindex/PrecompiledHeaders",
+      "indexRegularBuildIntermediatesPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData/RomanDevanagari/Build/Intermediates.noindex",
+      "indexRegularBuildProductsPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData/RomanDevanagari/Build/Products",
+      "pchPath" : "/Users/okazakiyasuhiro/work/RomanDevanagari/DerivedData/RomanDevanagari/Index.noindex/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Debug",
+    "overrides" : {
+      "synthesized" : {
+        "table" : {
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "NO",
+          "ONLY_ACTIVE_ARCH" : "YES"
+        }
+      }
+    }
+  },
+  "qos" : "utility",
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}
