@@ -35,7 +35,6 @@ struct ContentView: View {
             
             HStack {
                 Text("Font Size in Input Text")
-                
                 Slider(
                     value: $textFontSize,
                     in: 10...60,
@@ -50,7 +49,7 @@ struct ContentView: View {
             
             Divider()
             Text("Input: Romanized Sanskrit Text")
-            
+                .padding(.leading, 10)
             PinchTextEditor(text: $inputText,
                             fontSize: $textFontSize,
                             lineSpacing: 3,
@@ -77,7 +76,10 @@ struct ContentView: View {
                 .pickerStyle(.menu)
                 Spacer()
             }
+            .padding(.leading, 10)
+            
             Text("Output: \(layoutNames[selectedScript]) Text")
+                .padding(.leading, 10)
             PinchTextEditor(text: $outputText,
                             fontSize: $DevtextFontSize,
                             lineSpacing: 8,
@@ -107,6 +109,7 @@ struct ContentView: View {
         GeometryReader { geometry in
             VStack {
                 Text("Input: Romanized Sanskrit Text")
+                    .padding(.leading, 10)
                 PinchTextEditor(text: $inputText,
                                 fontSize: $textFontSize,
                                 lineSpacing: 3,
@@ -130,6 +133,7 @@ struct ContentView: View {
                     Spacer()
                     
                 }
+                .padding(.leading, 10)
                 PinchTextEditor(text: $outputText,
                                 fontSize: $DevtextFontSize,
                                 lineSpacing: 8,
@@ -170,8 +174,6 @@ struct ContentView: View {
     var body: some View {
 #if os(macOS)
         macOSContent
- //           .defaultSize(width: 700, height: 500)
- //           .windowResizability(.contentSize)
 #elseif os(iOS)
         iOSContent
 #endif
