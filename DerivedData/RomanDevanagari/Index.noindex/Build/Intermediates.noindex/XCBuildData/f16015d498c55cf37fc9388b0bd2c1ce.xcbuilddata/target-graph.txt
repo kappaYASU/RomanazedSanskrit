@@ -1,7 +1,0 @@
-Target dependency graph (6 targets)
-Target 'RomanDevanagari' in project 'RomanDevanagari' (no dependencies)
-Target 'RomanDevanagari' in project 'RomanDevanagari' (no dependencies)
-Target 'RomanDevanagari' in project 'RomanDevanagari' (no dependencies)
-Target 'RomanDevanagari' in project 'RomanDevanagari' (no dependencies)
-Target 'RomanDevanagari' in project 'RomanDevanagari' (no dependencies)
-Target 'RomanDevanagari' in project 'RomanDevanagari' (no dependencies)
