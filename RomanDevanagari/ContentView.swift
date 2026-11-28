@@ -15,157 +15,166 @@ struct ContentView: View {
     private let layoutNames = ["Devanagari","Bengali","Malayalam","Telugu","Kannada","Simhala","Oliya","Grantha","Siddham"]
     @State private var selectNames = [0,1,2,3,4,5,6,7,8]
     @State private var selectedScript: Int = 0
-
-    var body: some View {
-        #if os(iOS)
-        GeometryReader { geometry in
-            let width = geometry.size.width
-            let height = geometry.size.height
+    
+    @State private var editorMinHeight: CGFloat = 120
+    func callCFunction(with text: String) -> String {
+        return text.withCString { cString in
+            guard let resultPtr = convert_text(cString) else {
+                return "C function returns NULL"
+            }
             
-            let isLandscape = width > height
+            let result = String(cString: resultPtr)
+            free_text(resultPtr)
             
-            let editorMinHeight: CGFloat = {
-                if width < 600 {
-                    // iPhone相当
-                    return isLandscape ? 80 : 100
-                } else {
-                    // iPad相当
-                    return isLandscape ? 180 : 140
-                }
-            }}
-        #endif
-        
+            return result
+        }
+    }
+#if os(macOS)
+    private var macOSContent: some View {
         VStack(alignment: .leading, spacing: 12) {
-            #if os(macOS)
+            
             HStack {
                 Text("Font Size in Input Text")
-
+                
                 Slider(
                     value: $textFontSize,
                     in: 10...60,
                     step: 1
                 )
-
+                
                 Text("\(Int(textFontSize)) pt")
                     .frame(width: 55)
             }
             .padding(.horizontal)
             .padding(.vertical, 8)
-
-            Divider()
-            #endif
             
+            Divider()
             Text("Input: Romanized Sanskrit Text")
-            /*TextEditor(text: $inputText)
-                .font(.system(size: textFontSize))
-                .lineSpacing(3)
-                .border(Color.gray)
-                .frame(maxWidth: .infinity)
-                .frame(minHeight: 120)
-                .layoutPriority(1)*/
-#if os(macOS)
+            
             PinchTextEditor(text: $inputText,
                             fontSize: $textFontSize,
                             lineSpacing: 3,
-                            minHeight: 100
-                            )
-#elseif os(iOS)
-            PinchTextEditor(text: $inputText,
-                            fontSize: $textFontSize,
-                            lineSpacing: 3,
-                            minHeight: editorMinHeight
-                            )
-#endif
+                            minHeight: 80
+            )
+            .padding()
+            .frame(minWidth: 300, minHeight: 150)
             HStack {
                 Button("To Indic Script") {
                     selected_script = Int32(selectedScript)
                     let result = callCFunction(with: inputText)
                     outputText = result
-#if os(macOS)
                     let pasteboard = NSPasteboard.general
                     pasteboard.clearContents()
                     pasteboard.setString(result, forType: .string)
-#elseif os (iOS)
-                    UIPasteboard.general.string = result
-#endif
                 }
                 Picker("", selection: $selectedScript) {
                     ForEach(selectNames.indices, id: \.self) { index in
                         Text(layoutNames[index])
                             .tag(selectNames[index])
                     }
-                   
+                    
                 }
                 .pickerStyle(.menu)
                 Spacer()
-
-                
             }
             Text("Output: \(layoutNames[selectedScript]) Text")
-
-            /*TextEditor(text: $outputText)
-                .font(.system(size: DevtextFontSize))
-                .lineSpacing(8)
-                .padding()
-                .border(Color.blue)
-                .frame(maxWidth: .infinity)
-                .frame(minHeight: 120)
-                .layoutPriority(1)*/
-#if os(macOS)
             PinchTextEditor(text: $outputText,
                             fontSize: $DevtextFontSize,
                             lineSpacing: 8,
                             minHeight: 100,
-                            )
-#elseif os(iOS)
-            PinchTextEditor(text: $outputText,
-                            fontSize: $DevtextFontSize,
-                            lineSpacing: 8,
-                            minHeight: editorMinHeight
-                            )
-#endif
-        }
-        .padding()
-        #if os(macOS)
-        .frame(minWidth: 600, minHeight: 500)
-        #elseif os(iOS)
-        .frame(
-            maxWidth: .infinity,
-            maxHeight: .infinity
-        )
-        #endif
-        #if os(macOS)
-        Divider()
-        HStack {
-            Text("Font Size in Output Text")
-
-            Slider(
-                value: $DevtextFontSize,
-                in: 10...60,
-                step: 1
             )
-
-            Text("\(Int(DevtextFontSize)) pt")
-                .frame(width: 55)
+            .padding()
+            .frame(minWidth: 300, minHeight: 200)
+            Divider()
+            HStack {
+                Text("Font Size in Output Text")
+                
+                Slider(
+                    value: $DevtextFontSize,
+                    in: 10...60,
+                    step: 1
+                )
+                
+                Text("\(Int(DevtextFontSize)) pt")
+                    .frame(width: 55)
+            }
+            .padding(.horizontal)
+            .padding(.vertical, 8)
         }
-        .padding(.horizontal)
-        .padding(.vertical, 8)
-        #endif
-
-
+    }
+#elseif os(iOS)
+    private var iOSContent: some View {
+        GeometryReader { geometry in
+            VStack {
+                Text("Input: Romanized Sanskrit Text")
+                PinchTextEditor(text: $inputText,
+                                fontSize: $textFontSize,
+                                lineSpacing: 3,
+                                minHeight: editorMinHeight
+                )
+                HStack {
+                    Button("To Indic Script") {
+                        selected_script = Int32(selectedScript)
+                        let result = callCFunction(with: inputText)
+                        outputText = result
+                        UIPasteboard.general.string = result
+                    }
+                    Picker("", selection: $selectedScript) {
+                        ForEach(selectNames.indices, id: \.self) { index in
+                            Text(layoutNames[index])
+                                .tag(selectNames[index])
+                        }
+                        
+                    }
+                    .pickerStyle(.menu)
+                    Spacer()
+                    
+                }
+                PinchTextEditor(text: $outputText,
+                                fontSize: $DevtextFontSize,
+                                lineSpacing: 8,
+                                minHeight: editorMinHeight
+                )
+                
+            }
+            .onAppear {
+                updateEditorMinHeight(
+                    width: geometry.size.width,
+                    isLandscape: geometry.size.width > geometry.size.height
+                )
+            }
+            .onChange(of: geometry.size) { _, newSize in
+                updateEditorMinHeight(
+                    width: newSize.width,
+                    isLandscape: newSize.width > newSize.height
+                )
+            }
+            .frame(
+                maxWidth: .infinity,
+                maxHeight: .infinity
+            )
+        }
+    }
+    private func updateEditorMinHeight(
+        width: CGFloat,
+        isLandscape: Bool
+    ) {
+        if width < 600 {
+            editorMinHeight = isLandscape ? 80 : 100
+        } else {
+            editorMinHeight = isLandscape ? 180 : 140
+        }
     }
 
-    func callCFunction(with text: String) -> String {
-        return text.withCString { cString in
-            guard let resultPtr = convert_text(cString) else {
-                return "C function returns NULL"
-            }
-
-           let result = String(cString: resultPtr)
-            free_text(resultPtr)
-
-            return result
-        }
+#endif
+    var body: some View {
+#if os(macOS)
+        macOSContent
+ //           .defaultSize(width: 700, height: 500)
+ //           .windowResizability(.contentSize)
+#elseif os(iOS)
+        iOSContent
+#endif
     }
 }
 
