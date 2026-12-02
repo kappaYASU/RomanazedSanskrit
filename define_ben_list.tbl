@@ -11,10 +11,22 @@ long dash -!8<–?–>-
 ई long-I-vowel!3<ঈ?ī>I
 उ short U-vowel!3<উ?u>u
 ऊ long-U-vowel!3<ঊ?ū>U
+%
 ऋ vocalic R!3<ঋ?ṛ>f
-ॠ vocalic-long-R!3<ॠ?ṝ>F
+ऋ vocalic R!3<ঋ?r̥>f
+ॠ vocalic-long-R!3<ৠ?ṝ>F
+ॠ vocalic-long-R!3<ৠ?r̥̄>F
+ॠ vocalic-long-R!3<ৠ?r̥̄>F
 ऌ vocalic L!3<ঌ?ḷ>L
-ॡ vocalic long L!3<ॡ?ḹ>$
+ऌ vocalic L!3<ঌ?l̥>L
+ॡ vocalic long L!3<ৡ?ḹ>$
+ॡ vocalic long L!3<ৡ?l̥̄>$
+ॡ vocalic long L!3<ৡ?l̥̄>$
+%
+%ऋ vocalic R!3<ঋ?ṛ>f
+%ॠ vocalic-long-R!3<ॠ?ṝ>F
+%ऌ vocalic L!3<ঌ?ḷ>L
+%ॡ vocalic long L!3<ॡ?ḹ>$
 ए diphthong E!3<এ?e>e
 ऐ diphthong AI!3<ঐ?ai>E
 ओ diphthong O!3<ও?o>o

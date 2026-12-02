@@ -155,6 +155,57 @@ import SwiftUI
         else{
             print("Preparing siddham is succeeded")
         }
+        script_num = 9;
+        guard let defPath = Bundle.main.path(forResource: "define_gur_list",
+                                             ofType: "tbl") else {
+            print("define_gur_list.tbl is not found")
+            return
+        }
+
+        let ok9 = defPath.withCString { path in
+            prepare(path)
+        }
+
+        if ok9 != 0 {
+            print("Preparing gurmukhi is failed")
+        }
+        else{
+            print("Preparing gurmuki is succeeded")
+        }
+        script_num = 10;
+        guard let defPath = Bundle.main.path(forResource: "define_nan_list",
+                                             ofType: "tbl") else {
+            print("define_nan_list.tbl is not found")
+            return
+        }
+
+        let ok10 = defPath.withCString { path in
+            prepare(path)
+        }
+
+        if ok10 != 0 {
+            print("Preparing nandinagari is failed")
+        }
+        else{
+            print("Preparing nandinagari is succeeded")
+        }
+        script_num = 11;
+        guard let defPath = Bundle.main.path(forResource: "define_sha_list",
+                                             ofType: "tbl") else {
+            print("define_sha_list.tbl is not found")
+            return
+        }
+
+        let ok11 = defPath.withCString { path in
+            prepare(path)
+        }
+
+        if ok11 != 0 {
+            print("Preparing sharada is failed")
+        }
+        else{
+            print("Preparing sharada is succeeded")
+        }
     }
     
     

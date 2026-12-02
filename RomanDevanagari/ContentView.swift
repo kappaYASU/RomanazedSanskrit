@@ -12,8 +12,8 @@ struct ContentView: View {
     @State private var textFontSize: CGFloat = 18
     @State private var DevtextFontSize: CGFloat = 18
     @State private var selectedIndex = 0
-    private let layoutNames = ["Devanagari","Bengali","Malayalam","Telugu","Kannada","Simhala","Oliya","Grantha","Siddham"]
-    @State private var selectNames = [0,1,2,3,4,5,6,7,8]
+    private let layoutNames = ["Devanagari","Bengali","Malayalam","Telugu","Kannada","Simhala","Oliya","Grantha","Siddham","Gurmukhi","Nandinagari","Sharada"]
+    @State private var selectNames = [0,1,2,3,4,5,6,7,8,9,10,11]
     @State private var selectedScript: Int = 0
     
     @State private var editorMinHeight: CGFloat = 120
