@@ -1,7 +1,7 @@
 import SwiftUI
 #if os(macOS)
 import AppKit
-#elseif os(iOS)
+#elseif os(iOS) || os(visionOS)
 import UIKit
 #endif
 
@@ -104,7 +104,7 @@ struct ContentView: View {
             .padding(.vertical, 8)
         }
     }
-#elseif os(iOS)
+#elseif os(iOS) || os(visionOS)
     private var iOSContent: some View {
         GeometryReader { geometry in
             VStack {
@@ -174,7 +174,7 @@ struct ContentView: View {
     var body: some View {
 #if os(macOS)
         macOSContent
-#elseif os(iOS)
+#elseif os(iOS) || os(visionOS)
         iOSContent
 #endif
     }

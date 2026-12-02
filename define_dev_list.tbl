@@ -5,8 +5,11 @@
 %Other numerals do not have important meaning, but 1,3,4,5 must not be used in other meaning.)
 %< Devanagari letter ? romanized letter > internal sign (Ascii letter)
 %'internal sign is not used in this program except the case of vowels. you can use every ascii letter.
-ऽ avagraha!0<ऽ?’>'
 ऽ avagraha!0<ऽ?'>'
+ऽ avagraha!0<ऽ?`>'
+avagraha!0<ऽ?‘>'
+avagraha!0<ऽ?’>'
+avagraha!0<ऽ?‛>'
 virama\्
 long dash -!8<–?–>-
 अ short A-vowel!2<अ?a>a
