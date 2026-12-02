@@ -18,16 +18,16 @@ long dash -!8<–?–>-
 ई long-I-vowel!3<ਈ?ī>I
 उ short U-vowel!3<ਉ?u>u
 ऊ long-U-vowel!3<ਊ?ū>U
-ऋ vocalic R!3<ऋ?ṛ>f
-ऋ vocalic R!3<ऋ?r̥>f
-ॠ vocalic-long-R!3<ॠ?ṝ>F
-ॠ vocalic-long-R!3<ॠ?r̥̄>F
-ॠ vocalic-long-R!3<ॠ?r̥̄>F
-ऌ vocalic L!3<ऌ?ḷ>L
-ऌ vocalic L!3<ऌ?l̥>L
-ॡ vocalic long L!3<ॡ?ḹ>$
-ॡ vocalic long L!3<ॡ?l̥̄>$
-ॡ vocalic long L!3<ॡ?l̥̄>$
+ऋ vocalic R!3<ਰਿ?ṛ>f
+ऋ vocalic R!3<ਰਿ?r̥>f
+ॠ vocalic-long-R!3<ਰੀ?ṝ>F
+ॠ vocalic-long-R!3<ਰੀ?r̥̄>F
+ॠ vocalic-long-R!3<ਰੀ?r̥̄>F
+ऌ vocalic L!3<ਲਿ?ḷ>L
+ऌ vocalic L!3<ਲਿ?l̥>L
+ॡ vocalic long L!3<ਲੀ?ḹ>$
+ॡ vocalic long L!3<ਲੀ?l̥̄>$
+ॡ vocalic long L!3<ਲੀ?l̥̄>$
 ए diphthong E!3<ਏ?e>e
 ऐ diphthong AI!3<ਐ?ai>E
 ओ diphthong O!3<ਓ?o>o
@@ -41,10 +41,10 @@ vowel-I!4<ਿ?i>i
 long-vowel-I!4<ੀ?ī>I
 vowel-U!4<ੁ?u>u
 long-vowel-U!4<ੂ?ū>U
-vocalic-R!4<ृ?ṛ>f
-long-vocalic-R!4<ॄ?ṝ>F
-vocalic-L!4<ॢ?ḷ>L
-long-vocalic-L!4<ॣ?ḹ>$
+vocalic-R!4<੍ਰਿ?ṛ>f
+long-vocalic-R!4<੍ਰੀ?ṝ>F
+vocalic-L!4<੍ਲਿ?ḷ>L
+long-vocalic-L!4<੍ਲੀ?ḹ>$
 diphthong-E!4<ੇ?e>e
 diphthong-AI!4<ੈ?ai>E
 diphthong-O!4<ੋ?o>o
@@ -106,7 +106,7 @@ double-danda!9<॥?//>:
 ल semivowel-L!1<ਲ?l>l
 व semivowel-V!1<ਵ?v>v
 श fricative-SH!1<ਸ਼?ś>z
-ष retroflex fricative S!1<ष?ṣ>x
+ष retroflex fricative S!1<ਸ਼?ṣ>x
 स fricative-S!1<ਸ?s>s
 ह fricative-H!1<ਹ?h>h
 %%%

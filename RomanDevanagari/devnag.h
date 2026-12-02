@@ -37,7 +37,7 @@ static unsigned char    VIRAMA[] = "\xe0\xa5\x8d";
 /* The structure of each entry in the conversion table. */
 typedef struct dvcode{
     char          internal_sign;
-    unsigned char dv[8];
+    unsigned char dv[10];
     unsigned char rm[8];
     int           dvmode;
     int           rm_length;
