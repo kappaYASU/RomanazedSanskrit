@@ -15,6 +15,7 @@ struct ContentView: View {
     private let layoutNames = ["Devanagari","Bengali","Malayalam","Telugu","Kannada","Simhala","Oliya","Grantha","Siddham","Gurmukhi","Nandinagari","Sharada"]
     @State private var selectNames = [0,1,2,3,4,5,6,7,8,9,10,11]
     @State private var selectedScript: Int = 0
+    @State private var autoCopyResult = false
     
     @State private var editorMinHeight: CGFloat = 120
     func callCFunction(with text: String) -> String {
@@ -62,10 +63,13 @@ struct ContentView: View {
                     selected_script = Int32(selectedScript)
                     let result = callCFunction(with: inputText)
                     outputText = result
-                    let pasteboard = NSPasteboard.general
-                    pasteboard.clearContents()
-                    pasteboard.setString(result, forType: .string)
+                    if(autoCopyResult){
+                        let pasteboard = NSPasteboard.general
+                        pasteboard.clearContents()
+                        pasteboard.setString(result, forType: .string)
+                    }
                 }
+                .keyboardShortcut(.return, modifiers: .control)
                 Picker("", selection: $selectedScript) {
                     ForEach(selectNames.indices, id: \.self) { index in
                         Text(layoutNames[index])
@@ -74,11 +78,18 @@ struct ContentView: View {
                     
                 }
                 .pickerStyle(.menu)
+                Text("You can also use the following key: Control(^)+Return")
                 Spacer()
             }
             .padding(.leading, 10)
-            
-            Text("Output: \(layoutNames[selectedScript]) Text")
+            HStack{
+                Text("Output: \(layoutNames[selectedScript]) Text")
+                Toggle(
+                    "Copy to Clipboard",
+                    isOn: $autoCopyResult
+                )
+                .toggleStyle(.checkbox)
+            }
                 .padding(.leading, 10)
             PinchTextEditor(text: $outputText,
                             fontSize: $DevtextFontSize,
@@ -120,7 +131,9 @@ struct ContentView: View {
                         selected_script = Int32(selectedScript)
                         let result = callCFunction(with: inputText)
                         outputText = result
-                        UIPasteboard.general.string = result
+                        if(autoCopyResult){
+                            UIPasteboard.general.string = result
+                        }
                     }
                     Picker("", selection: $selectedScript) {
                         ForEach(selectNames.indices, id: \.self) { index in
@@ -130,6 +143,13 @@ struct ContentView: View {
                         
                     }
                     .pickerStyle(.menu)
+                    
+                    Toggle(
+                        "Copy",
+                        isOn: $autoCopyResult
+                    )
+                   // .toggleStyle(.checkbox)
+                    
                     Spacer()
                     
                 }
