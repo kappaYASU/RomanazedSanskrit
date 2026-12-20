@@ -9,6 +9,128 @@
 int     script_num = 0;
 int     selected_script = 0;
 char    script_code[20][12] = {"Devanagari","Bengali","Marathi","Telugu","","","","","","","","","","","","","","","",""};
+typedef struct script_count{
+    int script_code;
+    int count;
+} script_count;
+
+unsigned char dev_u[2][4] = {{0xE0,0xA4,0x80,'\0'},{0xE0,0xA5,0xBF,'\0'}};
+unsigned char ben_u[2][4] = {{0xE0,0xA6,0x80,'\0'},{0xE0,0xA7,0xBF,'\0'}};
+unsigned char mal_u[2][4] = {{0xE0,0xB4,0x80,'\0'},{0xE0,0xB5,0xBF,'\0'}};
+unsigned char tel_u[2][4] = {{0xE0,0xB0,0x80,'\0'},{0xE0,0xB1,0xBF,'\0'}};
+unsigned char kan_u[2][4] = {{0xE0,0xB2,0x80,'\0'},{0xE0,0xB3,0xBF,'\0'}};
+unsigned char sin_u[2][4] = {{0xE0,0xB6,0x80,'\0'},{0xE0,0xB7,0xBF,'\0'}};
+unsigned char oli_u[2][4] = {{0xE0,0xAC,0x80,'\0'},{0xE0,0xAD,0xBF,'\0'}};
+unsigned char gra_u[2][5] = {{0xF0,0x91,0x8C,0x80,'\0'},{0xF0,0x91,0x8D,0xBF,'\0'}};
+unsigned char sid_u[2][5] = {{0xF0,0x91,0x96,0x80,'\0'},{0xF0,0x91, 0x97,0xBF,'\0'}};
+unsigned char gur_u[2][4] = {{0xE0,0xA8,0x80,'\0'},{0xE0,0xA9,0xBF,'\0'}};
+unsigned char nan_u[2][5] = {{0xF0,0x91,0xA6,0xA0,'\0'},{0xF0,0x91,0xA7,0xBF,'\0'}};
+unsigned char sha_u[2][5] = {{0xF0,0x91,0x86,0x80,'\0'},{0xF0,0x91,0x87,0x9F,'\0'}};
+int one_character(unsigned char str)
+{
+    if(str == '\0') return 0;
+    if(str < 0x80) return 1;
+    if(str < 0xE0) return 2;
+    if(str < 0xF0) return 3;
+    return 4;
+}
+void internal_buf_init( void )
+{
+    int i;
+    for(i=0;i<2048;i++) internal_buf[i] = NULL;
+}
+
+int identify_char( unsigned char* script)
+{
+    int ret, re;
+    if(script[0] == 0xE0){
+        ret = strncmp((const char*)script,(const char*)dev_u[0],3);
+        re = strncmp((const char*)script,(const char*)dev_u[1],3);
+        if(ret >= 0 && re <= 0) return 0;
+        ret = strncmp((const char*)script,(const char*)ben_u[0],3);
+        re = strncmp((const char*)script,(const char*)ben_u[1],3);
+        if(ret >= 0 && re <= 0) return 1;
+        ret = strncmp((const char*)script,(const char*)mal_u[0],3);
+        re = strncmp((const char*)script,(const char*)mal_u[1],3);
+        if(ret >= 0 && re <= 0) return 2;
+        ret = strncmp((const char*)script,(const char*)tel_u[0],3);
+        re = strncmp((const char*)script,(const char*)tel_u[1],3);
+        if(ret >= 0 && re <= 0) return 3;
+        ret = strncmp((const char*)script,(const char*)kan_u[0],3);
+        re = strncmp((const char*)script,(const char*)kan_u[1],3);
+        if(ret >= 0 && re <= 0) return 4;
+        ret = strncmp((const char*)script,(const char*)sin_u[0],3);
+        re = strncmp((const char*)script,(const char*)sin_u[1],3);
+        if(ret >= 0 && re <= 0) return 5;
+        ret = strncmp((const char*)script,(const char*)oli_u[0],3);
+        re = strncmp((const char*)script,(const char*)oli_u[1],3);
+        if(ret >= 0 && re <= 0) return 6;
+        ret = strncmp((const char*)script,(const char*)gur_u[0],3);
+        re = strncmp((const char*)script,(const char*)gur_u[1],3);
+        if(ret >= 0 && re <= 0) return 9;
+    }
+    if(script[0] == 0xF0){
+        ret = strncmp((const char*)script,(const char*)gra_u[0],4);
+        re = strncmp((const char*)script,(const char*)gra_u[1],4);
+        if(ret >= 0 && re <= 0) return 7;
+        ret = strncmp((const char*)script,(const char*)sid_u[0],4);
+        re = strncmp((const char*)script,(const char*)sid_u[1],4);
+        if(ret >= 0 && re <= 0) return 8;
+        ret = strncmp((const char*)script,(const char*)nan_u[0],4);
+        re = strncmp((const char*)script,(const char*)nan_u[1],4);
+        if(ret >= 0 && re <= 0) return 10;
+        ret = strncmp((const char*)script,(const char*)sha_u[0],4);
+        re = strncmp((const char*)script,(const char*)sha_u[1],4);
+        if(ret >= 0 && re <= 0) return 11;
+    }
+    return 50;
+}
+
+int identify_indic (const unsigned char* sample)
+{
+    unsigned char* bp;
+    script_count count[10];
+    int     code,code_ret,item,j,items,dummy,sample_count;
+    item = 0;
+    sample_count = 0;
+    for(j=0;j<10;j++) {
+        count[j].count = 0;
+        count[j].script_code = -1;
+    }
+    bp = (unsigned char*)sample;
+    while(sample_count < 40 && bp != NULL && *bp != '\0'){
+        code = one_character(*bp);
+        if(code < 3) {bp = bp + code;
+            continue;
+        }
+        code_ret = identify_char( bp );
+ //       printf("identify_char -> %d\n",code_ret);
+        if(code_ret < 12){
+            for(j=0;j<10;j++){
+                if(count[j].script_code < 0 || count[j].script_code == code_ret){
+                    count[j].script_code = code_ret;
+                    count[j].count++;
+                    if(j+1>item) item = j + 1;
+                    break;
+                }
+            }
+        }
+        bp = bp + code;
+        sample_count++;
+    }
+    if(item == 0) return -1;
+//    printf("last item = %d\n",item);
+    items = 0;
+    dummy = -1;
+    for(j=0;j<item;j++){
+       // printf("count count[%d],code[%d]\n",count[j].count,count[j].script_code);
+        if(items < count[j].count){
+            dummy = count[j].script_code;
+            items = count[j].count;
+        }
+    }
+    return dummy;
+}
 
 unsigned char wide_to_lower( unsigned char in_char )
 {
@@ -64,15 +186,9 @@ unsigned char wide_to_lower( unsigned char in_char )
     }
     return in_char;
 }
-int one_character(unsigned char str)
-{
-    if(str < 0x80) return 1;
-    if(str < 0xE0) return 2;
-    if(str < 0xF0) return 3;
-    return 4;
-}
+
 /*
- make_dvcode can be used for 1byte letter only.
+ make_dvcode can be used for any letter.
  */
 dvcode *make_dvcode(unsigned char *s, unsigned char *p, int mode)
 {
@@ -88,8 +204,8 @@ dvcode *make_dvcode(unsigned char *s, unsigned char *p, int mode)
     strcpy((char*)(tmp_dvcode->rm),(char*)s);
     for(j=1;j<8;j++)tmp_dvcode->rm[j] = '\0';
     tmp_dvcode->dvmode = mode;
-    tmp_dvcode->rm_length = 1;
-    tmp_dvcode->dv_length = 1;
+    tmp_dvcode->rm_length = (int)strlen((const char*)s);
+    tmp_dvcode->dv_length = (int)strlen((const char*)s);
     for(j=0;j<6;j++)tmp_dvcode->byte[j] = NULL;
     tmp_dvcode->allograph = NULL;
     tmp_dvcode->comm = p;
@@ -122,7 +238,7 @@ int read_list( const char* cdir_name )
     }
     rf = 0;
     i = 0;
-    ci = 0;
+    ci = 1;
     comment = 0;
     //next_list = NULL;
     tmp_list = NULL;
@@ -241,6 +357,8 @@ int read_list( const char* cdir_name )
         }
         if(rf == 0) continue;
     }
+    tmp_list = make_dvcode(virama_mark[script_num].vi,NULL,15);
+    devnag[script_num][0] = tmp_list;
     tmp_list = make_dvcode((unsigned char*)"?",NULL,9);
     devnag[script_num][ci] = tmp_list;
     ci++;
@@ -439,6 +557,32 @@ int read_buf(int ip)
     inbuf++;
     temp_ip = ip + temp_list->rm_length;
     return temp_ip;
+}
+
+dvcode* search_roman( unsigned char* indic, int script)
+{
+    dvcode *temp_dvicode;
+    unsigned char* temp_indic;
+    unsigned char  non_indic[10];
+    int         i,code;
+    temp_indic = indic;
+    code = one_character(*temp_indic);
+    if(code == 0) return NULL;
+    if(code < 3){
+        strncpy((char*)non_indic,(char*)temp_indic,code);
+        temp_dvicode = make_dvcode(non_indic,NULL,NON_ROMANIZE+code);
+        return temp_dvicode;
+    }
+    i = 0;
+    while(devnag[script][i] != NULL){
+        if(!strncmp((char*)devnag[script][i]->dv,(char*)temp_indic,code)){
+            return devnag[script][i];
+        }
+        i++;
+    }
+    strncpy((char*)non_indic,(char*)temp_indic,code);
+    temp_dvicode = make_dvcode(non_indic,NULL,NON_ROMANIZE+code);
+    return temp_dvicode;
 }
 
 int write_devnag(int i_ip)
@@ -672,6 +816,143 @@ unsigned char *convert_text(const unsigned char *src)
 
     *dst_pos = '\0';
     return dst;
+}
+
+int  read_indic(unsigned char *text,int script_code)
+{
+    unsigned char* temp_bp;
+    int   code, buf_bp, text_bp;
+    dvcode *temp_indic;
+    internal_buf_init();
+    temp_bp = text;
+    text_bp = 0;
+    buf_bp = 0;
+    code = one_character(*temp_bp);
+    temp_indic = search_roman(temp_bp, script_code);
+//    printf("temp_indic in read indic rm = %s dv = %s\n",temp_indic->rm,temp_indic->dv);
+    while(temp_indic != NULL && temp_indic->dvmode != PERIOD){
+        internal_buf[buf_bp] = temp_indic;
+        text_bp = text_bp + code;
+        buf_bp++;
+        temp_bp = temp_bp + code;
+        code = one_character(*temp_bp);
+        temp_indic = search_roman(temp_bp,script_code);
+//        printf("temp_indic in read indic rm = %s dv = %s mode = %d\n",temp_indic->rm,temp_indic->dv,temp_indic->dvmode);
+    }
+    if(temp_indic != NULL){
+        internal_buf[buf_bp] = temp_indic;
+        text_bp = text_bp + code;
+    }
+    return text_bp;
+}
+
+int interpret_indic(unsigned char *dst)
+{
+    int buf_bp, mode,dest_pos;
+    unsigned char temp[10];
+    dest_pos = 0;
+    buf_bp = 0;
+    while(internal_buf[buf_bp] != NULL)
+    {
+        mode = internal_buf[buf_bp]->dvmode;
+        if(mode > 20){
+            strncat((char*)dst,(char*)internal_buf[buf_bp]->rm,mode - NON_ROMANIZE);
+            dest_pos = dest_pos + (mode - NON_ROMANIZE);
+            free(internal_buf[buf_bp]);
+            buf_bp++;
+            if(internal_buf[buf_bp]!= NULL){
+                mode = internal_buf[buf_bp]->dvmode;
+            }
+            else{
+                return dest_pos;
+            }
+        }
+        if(internal_buf[buf_bp]->dvmode == CONSONANT){
+            if(internal_buf[buf_bp+1] == NULL){
+                sprintf((char*)temp,"%sa",internal_buf[buf_bp]->rm);
+                strncat((char*)dst,(char*)temp,internal_buf[buf_bp]->rm_length + 1);
+                dest_pos = dest_pos + internal_buf[buf_bp]->rm_length + 1;
+                return dest_pos;
+            }
+            else{
+                mode = internal_buf[buf_bp+1]->dvmode;
+                //printf("Before consonant: %d\n",internal_buf[buf_bp+1]->dvmode);
+                switch(mode){
+                    case VIRAMA:
+                        strncat((char*)dst,(char*)internal_buf[buf_bp]->rm,internal_buf[buf_bp]->rm_length);
+                        buf_bp++;
+                        break;
+                    case CONSONANT:
+                    case COMMA:
+                    case SHORT_A:
+                    case PERIOD:
+                        sprintf((char*)temp,"%sa",internal_buf[buf_bp]->rm);
+                        strncat((char*)dst,(char*)temp,internal_buf[buf_bp]->rm_length + 1);
+                        dest_pos = dest_pos + internal_buf[buf_bp]->rm_length + 1;
+                        break;
+                    case 21:
+                    case 22:
+                    case 23:
+                    case 24:
+                       // printf("space insert\n");
+                        sprintf((char*)temp,"%sa",internal_buf[buf_bp]->rm);
+                        strncat((char*)dst,(char*)temp,internal_buf[buf_bp]->rm_length + 1);
+                        dest_pos = dest_pos + internal_buf[buf_bp]->rm_length + 1;
+                        break;
+                    default:
+                        strncat((char*)dst,(char*)internal_buf[buf_bp]->rm,internal_buf[buf_bp]->rm_length);
+                        dest_pos = dest_pos + internal_buf[buf_bp]->rm_length;
+                }
+            }
+            
+        }
+        else{
+            strncat((char*)dst,(char*)internal_buf[buf_bp]->rm,internal_buf[buf_bp]->rm_length);
+            dest_pos = dest_pos + internal_buf[buf_bp]->rm_length;
+        }
+        buf_bp++;
+    }
+    return dest_pos;
+}
+
+unsigned char* write_roman( const unsigned char *text, int script_code)
+{
+    size_t src_len;
+    int code;
+    unsigned char *src;
+    unsigned char *dst;
+    unsigned char *dst_pos;
+    if (text == NULL) return NULL;
+
+    src_len = strlen((const char *)text);
+
+    dst = malloc(src_len*2 + 1);
+//    printf("write_roman src_len = %ld\n",src_len);
+    if (dst == NULL) return NULL;
+    src = (unsigned char*)text;
+    dst_pos = dst;
+    while(src != NULL && *src != '\0' )
+    {
+        code = read_indic(src, script_code);
+        src = src + code;
+        code = interpret_indic(dst);
+        dst_pos = dst_pos + code;
+ //       printf("dst = %s\n", dst);
+    }
+//    dst_pos[0] = '\0';
+    return dst;
+}
+
+unsigned char* romanize( const unsigned char *indic)
+{
+    int script_code;
+    unsigned char* result;
+    
+    script_code = identify_indic(indic);
+//    printf("script_code = %d\n",script_code);
+    result = write_roman(indic,script_code);
+//    printf("\n result = %s\n",result);
+    return result;
 }
 
 void free_text( unsigned char *p)

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A51909F430C01FCE00CED417 /* define_gur_list.tbl in Resources */ = {isa = PBXBuildFile; fileRef = A51909F130C01FCE00CED417 /* define_gur_list.tbl */; };
+		A51909F530C01FCE00CED417 /* define_sha_list.tbl in Resources */ = {isa = PBXBuildFile; fileRef = A51909F330C01FCE00CED417 /* define_sha_list.tbl */; };
+		A51909F630C01FCE00CED417 /* define_nan_list.tbl in Resources */ = {isa = PBXBuildFile; fileRef = A51909F230C01FCE00CED417 /* define_nan_list.tbl */; };
 		A5837A36309C046E00892E43 /* define_dev_list.tbl in Resources */ = {isa = PBXBuildFile; fileRef = A5837A35309C046E00892E43 /* define_dev_list.tbl */; };
 		A5DE7DD030B67086007F9DBE /* define_sim_list.tbl in Resources */ = {isa = PBXBuildFile; fileRef = A5DE7DCF30B67086007F9DBE /* define_sim_list.tbl */; };
 		A5DE7DD230B6709E007F9DBE /* define_oli_list.tbl in Resources */ = {isa = PBXBuildFile; fileRef = A5DE7DD130B6709E007F9DBE /* define_oli_list.tbl */; };
@@ -20,6 +23,9 @@
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* RomanDevanagari.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RomanDevanagari.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A51909F130C01FCE00CED417 /* define_gur_list.tbl */ = {isa = PBXFileReference; lastKnownFileType = text; path = define_gur_list.tbl; sourceTree = "<group>"; };
+		A51909F230C01FCE00CED417 /* define_nan_list.tbl */ = {isa = PBXFileReference; lastKnownFileType = text; path = define_nan_list.tbl; sourceTree = "<group>"; };
+		A51909F330C01FCE00CED417 /* define_sha_list.tbl */ = {isa = PBXFileReference; lastKnownFileType = text; path = define_sha_list.tbl; sourceTree = "<group>"; };
 		A5837A35309C046E00892E43 /* define_dev_list.tbl */ = {isa = PBXFileReference; lastKnownFileType = text; path = define_dev_list.tbl; sourceTree = "<group>"; };
 		A5DE7DCF30B67086007F9DBE /* define_sim_list.tbl */ = {isa = PBXFileReference; lastKnownFileType = text; path = define_sim_list.tbl; sourceTree = "<group>"; };
 		A5DE7DD130B6709E007F9DBE /* define_oli_list.tbl */ = {isa = PBXFileReference; lastKnownFileType = text; path = define_oli_list.tbl; sourceTree = "<group>"; };
@@ -51,6 +57,9 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				A51909F130C01FCE00CED417 /* define_gur_list.tbl */,
+				A51909F230C01FCE00CED417 /* define_nan_list.tbl */,
+				A51909F330C01FCE00CED417 /* define_sha_list.tbl */,
 				A5DE7DD330B68A66007F9DBE /* define_gra_list.tbl */,
 				A5DE7DD530B68A76007F9DBE /* define_sid_list.tbl */,
 				A5DE7DCF30B67086007F9DBE /* define_sim_list.tbl */,
@@ -137,6 +146,9 @@
 		000000000000000140000000 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				A51909F430C01FCE00CED417 /* define_gur_list.tbl in Resources */,
+				A51909F530C01FCE00CED417 /* define_sha_list.tbl in Resources */,
+				A51909F630C01FCE00CED417 /* define_nan_list.tbl in Resources */,
 				A5DE7DD030B67086007F9DBE /* define_sim_list.tbl in Resources */,
 				A5DF838F30B5691800E38FDE /* define_kan_list.tbl in Resources */,
 				A5DE7DD630B68A76007F9DBE /* define_sid_list.tbl in Resources */,
@@ -362,11 +374,9 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 4PS8TYV722;
+				DEVELOPMENT_TEAM = 4PS8TYV722;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_FILE_ACCESS_DOWNLOADS_FOLDER = readwrite;
 				ENABLE_FILE_ACCESS_MOVIES_FOLDER = readwrite;
@@ -404,7 +414,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.yasuhirookazaki.SktRtoIndic;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = skt_roman;
 				REGISTER_APP_GROUPS = NO;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

@@ -12,11 +12,11 @@ struct ContentView: View {
     @State private var textFontSize: CGFloat = 18
     @State private var DevtextFontSize: CGFloat = 18
     @State private var selectedIndex = 0
-    private let layoutNames = ["Devanagari","Bengali","Malayalam","Telugu","Kannada","Simhala","Oliya","Grantha","Siddham","Gurmukhi","Nandinagari","Sharada"]
+    private let layoutNames = ["Devanagari","Bengali","Malayalam","Telugu","Kannada","Sinhala","Oriya","Grantha","Siddham","Gurmukhi","Nandinagari","Sharada"]
     @State private var selectNames = [0,1,2,3,4,5,6,7,8,9,10,11]
     @State private var selectedScript: Int = 0
     @State private var autoCopyResult = false
-    
+    @State private var IndicScript: Int = 0
     @State private var editorMinHeight: CGFloat = 120
     func callCFunction(with text: String) -> String {
         return text.withCString { cString in
@@ -30,12 +30,35 @@ struct ContentView: View {
             return result
         }
     }
+    func callCReverseFunction(with text: String) -> String {
+        return text.withCString {cIndic in
+            guard let resultPtr = romanize(cIndic) else {
+                return "C function returns NULL"
+            }
+            let result = String(cString: resultPtr)
+            free_text(resultPtr)
+            
+            return result
+        }
+    }
+    func identifyIndic(_ text: String) -> Int {
+        let sample = text.prefix(100)
+        // 空文字列の場合はC関数を呼ばない
+        guard !sample.isEmpty else {
+            return -1
+        }// UTF-8のバイト列に、C文字列の終端を追加する
+        let bytes = Array(text.utf8) + [0]
+
+        return bytes.withUnsafeBufferPointer { buffer in
+            Int(identify_indic(buffer.baseAddress!))
+        }
+    }
 #if os(macOS)
     private var macOSContent: some View {
         VStack(alignment: .leading, spacing: 12) {
             
             HStack {
-                Text("Font Size in Input Text")
+                Text("Font Size in Romanized Text")
                 Slider(
                     value: $textFontSize,
                     in: 10...60,
@@ -49,7 +72,7 @@ struct ContentView: View {
             .padding(.vertical, 8)
             
             Divider()
-            Text("Input: Romanized Sanskrit Text")
+            Text("Romanized Sanskrit Text")
                 .padding(.leading, 10)
             PinchTextEditor(text: $inputText,
                             fontSize: $textFontSize,
@@ -80,10 +103,21 @@ struct ContentView: View {
                 .pickerStyle(.menu)
                 Text("You can also use the following key: Control(^)+Return")
                 Spacer()
+                let index = identifyIndic(outputText)
+                if layoutNames.indices.contains(index){
+                    Text("From \(layoutNames[index])")}
+                    else{
+                    Text("From Unidentified")
+                    }
+                Button("To Roman"){
+                    let result = callCReverseFunction(with: outputText)
+                    inputText = result
+                }
+                .padding()
             }
             .padding(.leading, 10)
             HStack{
-                Text("Output: \(layoutNames[selectedScript]) Text")
+                Text("Indic: \(layoutNames[selectedScript]) Text")
                 Toggle(
                     "Copy to Clipboard",
                     isOn: $autoCopyResult
@@ -100,7 +134,7 @@ struct ContentView: View {
             .frame(minWidth: 300, minHeight: 200)
             Divider()
             HStack {
-                Text("Font Size in Output Text")
+                Text("Font Size in Indic Script Text")
                 
                 Slider(
                     value: $DevtextFontSize,
@@ -119,7 +153,7 @@ struct ContentView: View {
     private var iOSContent: some View {
         GeometryReader { geometry in
             VStack {
-                Text("Input: Romanized Sanskrit Text")
+                Text("Romanized Sanskrit Text")
                     .padding(.leading, 10)
                 PinchTextEditor(text: $inputText,
                                 fontSize: $textFontSize,
@@ -151,6 +185,17 @@ struct ContentView: View {
                    // .toggleStyle(.checkbox)
                     
                     Spacer()
+                    let index = identifyIndic(outputText)
+                    if layoutNames.indices.contains(index){
+                        Text("From \(layoutNames[index])")}
+                        else{
+                        Text("From Unidentified")
+                        }
+                    Button("To Roman"){
+                        let result = callCReverseFunction(with: outputText)
+                        inputText = result
+                    }
+                    .padding()
                     
                 }
                 .padding(.leading, 10)

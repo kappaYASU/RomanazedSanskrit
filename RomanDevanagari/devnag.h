@@ -28,12 +28,13 @@
 #define OPEN         7
 #define CLOSE        6
 #define ANUNASIKA    10
+#define VIRAMA       15
 #define NON_ROMANIZE    20
 
 //char    cdir_name[MAX_DIR];
 unsigned char   ori_buf[4096];
 unsigned char   conv_buf[4096];
-static unsigned char    VIRAMA[] = "\xe0\xa5\x8d";
+//static unsigned char    VIRAMA[] = "\xe0\xa5\x8d";
 /* The structure of each entry in the conversion table. */
 typedef struct dvcode{
     char          internal_sign;
@@ -66,7 +67,10 @@ int             write_devnag(int i_ip);
 int             maintree( void );
 int             subtree(int start, int end, int d);
 int             prepare(const char* path);
+int             identify_indic (const unsigned char* sample);
 unsigned char   *convert_text(const unsigned char *src);
+unsigned char   *write_roman( const unsigned char *text, int script_code);
+unsigned char   *romanize( const unsigned char *indic);
 void            free_text( unsigned char *p);
 extern int      script_num;
 extern int      selected_script;
